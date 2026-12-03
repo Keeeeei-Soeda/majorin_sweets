@@ -1,5 +1,5 @@
 /**
- * MAJORINS 週次在庫（商品ごと 10 個 / 木 10:00 JST リセット）
+ * MAJORINS 週次在庫（商品ごと 5 個 / 木 10:00 JST リセット）
  *
  * 受付: 木曜 10:00 JST 〜 次週水曜 10:00 JST
  * 発送: 受付週の翌木曜（上限超過時はさらに次の木曜）
@@ -19,7 +19,7 @@
  *   SHEET_SYNC_TOKEN    … GAS の SYNC_TOKEN（未設定なら空文字）
  */
 
-const LIMIT_PER_ITEM = 10;
+const LIMIT_PER_ITEM = 5;
 const PRODUCT_KEYS = ['noir', 'verdant', 'passion'];
 // 2026-09-11: 通常価格を ¥4,800 に戻す（誤設定だった ¥4,600 Price は webhook 逆引き用に残置）
 const KEY_TO_PRICE = {
@@ -142,8 +142,8 @@ export function weekIdFromStart(weekStartMs) {
 /**
  * 配送目安（JST）
  * 受付枠内（木10:00〜次週水10:00）の注文:
- * - sold < 10 → 受付終了直後の木曜に発送（木曜日配送予定）
- * - sold >= 10 → さらに次の週の木曜（さらに次の週の木曜日配送予定）
+ * - sold < LIMIT → 受付終了直後の木曜に発送（木曜日配送予定）
+ * - sold >= LIMIT → さらに次の週の木曜（さらに次の週の木曜日配送予定）
  * sold は Stripe webhook 集計を正とする
  *
  * 旧ロジック（水曜のみ通常枠 / それ以外は次週）は廃止

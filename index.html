@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="preload" href="0525/opening_20260816.mp4" as="video" type="video/mp4">
-  <link rel="stylesheet" href="css/transition.css?v=20260826wanko">
+  <link rel="stylesheet" href="css/transition.css?v=20261203">
   
   <style>
     * {
@@ -29,7 +28,117 @@
       margin: 0;
       padding: 0;
       overflow-x: hidden;
-      background: #0a0a0a;
+      /* 2026-12-03: 紫がかった黒基調 → グレー基調 */
+      background: #6e6a68;
+    }
+
+    @keyframes introLogoFade {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .intro-logo-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #8a8683;
+      user-select: none;
+    }
+    .intro-logo-inner {
+      text-align: center;
+      padding: 40px 24px;
+      animation: introLogoFade 1.6s ease forwards;
+    }
+    .intro-logo-mark {
+      width: min(280px, 62vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 22px;
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,.28));
+    }
+    .intro-logo-name {
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      letter-spacing: 0.42em;
+      color: #f7f1ec;
+      margin: 0 0 10px;
+      padding-left: 0.42em;
+    }
+    .intro-logo-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+      letter-spacing: 0.18em;
+      color: #f0c9d2;
+      margin: 0 0 36px;
+    }
+    .news-section {
+      padding: 72px 20px 64px;
+      background: #8a8683;
+      color: #f7f1ec;
+    }
+    .news-section__inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .news-section__eyebrow {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.35em;
+      font-size: 0.78rem;
+      color: #f0c9d2;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    .news-section__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      letter-spacing: 0.2em;
+      text-align: center;
+      margin: 0 0 36px;
+      color: #fff8f4;
+    }
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(255,255,255,.22);
+    }
+    .news-list__item {
+      border-bottom: 1px solid rgba(255,255,255,.22);
+    }
+    .news-list__link {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: baseline;
+      padding: 18px 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: background .25s ease, padding-left .25s ease;
+    }
+    .news-list__link:hover {
+      background: rgba(255,255,255,.08);
+      padding-left: 10px;
+    }
+    .news-list__date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: #f0c9d2;
+    }
+    .news-list__text {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    @media (max-width: 640px) {
+      .news-list__link {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
     }
     
     /* ========== ANIMATIONS ========== */
@@ -526,8 +635,8 @@
        MAJORINS Showcase Section
        ======================================== */
     .showcase-section {
-      --color-bg: #14080d;
-      --color-bg-deep: #0a0407;
+      --color-bg: #5f5b59;
+      --color-bg-deep: #4a4745;
       --color-rose: #c47b8a;
       --color-rose-deep: #8a4a5a;
       --color-gold: #d4af6e;
@@ -538,7 +647,8 @@
       --font-body-jp: 'Noto Serif JP', serif;
 
       position: relative;
-      background: radial-gradient(ellipse at center top, #2a1820 0%, var(--color-bg) 40%, var(--color-bg-deep) 100%);
+      /* 2026-12-03: 紫がかった背景 → グレー */
+      background: radial-gradient(ellipse at center top, #7a7572 0%, #5f5b59 42%, #4a4745 100%);
       padding: 100px 20px 40px;
       overflow: visible;
       color: var(--color-text);
@@ -1145,7 +1255,7 @@
       .mobile-cake-card {
         position: relative;
         margin-bottom: 56px;
-        background: linear-gradient(180deg, #2a1820 0%, #14080d 100%);
+        background: linear-gradient(180deg, #7a7572 0%, #5a5654 100%);
         border: 1px solid rgba(212, 175, 110, 0.3);
         border-radius: 4px;
         padding: 30px 20px 24px;
@@ -1339,7 +1449,7 @@
       .fab-order:hover, .fab-order:focus-visible { transform: none; }
     }
     /* === [ADD 2026-08-26] 美味しさのひみつ（動画=吹き出し＋テキスト左右入替）=== */
-    .secret-section { width:100%; padding:64px 22px 40px; }
+    .secret-section { width:100%; padding:64px 22px 40px; background:#6e6a68; color:#f7f1ec; }
     .secret-head { text-align:center; margin:0 auto 44px; }
     .secret-kicker { font-family:'Cinzel',serif; letter-spacing:.35em; font-size:12px; color:#d4af6e; text-transform:uppercase; }
     .secret-title { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:32px; color:#f0d090; margin-top:8px; letter-spacing:.03em; }
@@ -1348,7 +1458,7 @@
     .secret-row.reverse .secret-visual { order:2; }
     .secret-row.reverse .secret-copy { order:1; }
     .secret-visual { position:relative; display:flex; justify-content:center; }
-    .secret-bubble { position:relative; width:100%; max-width:330px; aspect-ratio:1/1; border-radius:34px; overflow:hidden; border:1px solid rgba(212,175,110,.55); background:#180a10; box-shadow:0 14px 44px rgba(0,0,0,.45); }
+    .secret-bubble { position:relative; width:100%; max-width:330px; aspect-ratio:1/1; border-radius:34px; overflow:hidden; border:1px solid rgba(212,175,110,.55); background:#5a5552; box-shadow:0 14px 44px rgba(0,0,0,.28); }
     .secret-video { width:100%; height:100%; object-fit:cover; display:block; }
     .secret-tail { position:absolute; top:50%; width:0; height:0; }
     .secret-row:not(.reverse) .secret-tail { right:-14px; transform:translateY(-50%); border-style:solid; border-width:11px 0 11px 16px; border-color:transparent transparent transparent rgba(212,175,110,.55); }
@@ -1373,100 +1483,8 @@
   </style>
 </head>
 <body>
-  <!-- オープニング: React読み込み前に即再生（v4.1 H-1） -->
-  <div id="majorin-opening">
-    <video
-      id="majorin-opening-video"
-      src="0525/opening_20260816.mp4"
-      muted
-      autoplay
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      disablepictureinpicture
-    ></video>
-    <div id="majorin-opening-white"></div>
-    <button type="button" id="majorin-opening-skip" aria-label="オープニング動画をスキップ">スキップ</button>
-  </div>
-
-  <div id="root" style="opacity:0;visibility:hidden"></div>
-
-  <script>
-    (function () {
-      var WHITE_IN_MS = 800;
-      var FADE_MS = 1000;
-      // 2026-08-16: opening_movie.mp4。キャッシュ回避のためパスを 0525/opening_20260816.mp4 に変更
-      var FALLBACK_MS = 32000;
-      var shell = document.getElementById('majorin-opening');
-      var video = document.getElementById('majorin-opening-video');
-      var white = document.getElementById('majorin-opening-white');
-      var skipBtn = document.getElementById('majorin-opening-skip');
-      var root = document.getElementById('root');
-      if (!shell || !video || !root) return;
-
-      var done = false;
-      var whiteoutStarted = false;
-      var fallbackTimer = null;
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-
-      function tryPlay() {
-        var p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
-      }
-
-      function finishOpening() {
-        if (done) return;
-        done = true;
-        if (fallbackTimer) clearTimeout(fallbackTimer);
-        if (shell.parentNode) shell.parentNode.removeChild(shell);
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        root.style.visibility = 'visible';
-        root.style.opacity = '1';
-        root.style.transition = 'opacity 1s ease';
-        window.__OPENING_DONE__ = true;
-        window.dispatchEvent(new Event('majorin-opening-done'));
-      }
-
-      function startWhiteout() {
-        if (done || whiteoutStarted) return;
-        whiteoutStarted = true;
-        if (fallbackTimer) clearTimeout(fallbackTimer);
-        if (skipBtn) skipBtn.style.display = 'none';
-        video.pause();
-        video.style.visibility = 'hidden';
-        white.style.opacity = '0';
-        white.style.transition = 'opacity 0.8s ease';
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            white.style.opacity = '1';
-          });
-        });
-        setTimeout(function () {
-          white.style.transition = 'opacity 1s ease';
-          white.style.opacity = '0';
-          setTimeout(finishOpening, FADE_MS);
-        }, WHITE_IN_MS);
-      }
-
-      function skipOpening() {
-        if (done) return;
-        finishOpening();
-      }
-
-      video.addEventListener('ended', startWhiteout, { once: true });
-      video.addEventListener('loadeddata', tryPlay);
-      video.addEventListener('canplay', tryPlay);
-      fallbackTimer = setTimeout(startWhiteout, FALLBACK_MS);
-
-      if (skipBtn) {
-        skipBtn.addEventListener('click', skipOpening);
-      }
-
-      tryPlay();
-    })();
-  </script>
+  <!-- 2026-12-03: AIオープニング動画を削除。ロゴ導入へ直結 -->
+  <div id="root"></div>
 
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -1478,6 +1496,7 @@
     // TODO: T1 — ロゴ基準ピンク確定後に置換
     const PINK_LOGO_COLOR = '#C04060';
 
+    // 扉の奥ヒーロー（箱詰め）。維持指示 2026-12-03
     const HERO_IMAGE = 'images/spring2026/hero_giftbox.jpg';
 
     // ===== 2026-08-22 追加（MTG 08-21 反映）=====
@@ -1505,9 +1524,37 @@
       passion: '米粉、バター、卵、アーモンド、粉糖、オレンジ、カラマンダリン、ホワイトチョコレート、クリームチーズ、生クリーム、ゼラチン、クエン酸、スミレ砂糖漬け、エディフルフラワー、銀シュガー',
     };
 
-    // ===== 週次在庫（商品ごと10個 / 水10:00〜日10:00 JST）=====
+    // ===== 週次在庫（商品ごと5個 / 木10:00〜次週水10:00 JST）=====
     const STOCK_API_URL = 'https://majorins-stock.majorins.workers.dev/status';
-    const STOCK_LIMIT = 10;
+    const STOCK_LIMIT = 5;
+
+    // ===== 2026-12-03 NEWS =====
+    const NEWS_ITEMS = [
+      {
+        id: '2026-12-phoenix',
+        date: '2026.12',
+        title: '三遠ネオフェニックスのホームゲーム会場VIPエリアでのウエルカムスイーツに抜擢',
+        href: '/news/2026-12-phoenix.html',
+      },
+      {
+        id: '2025-11-furusato',
+        date: '2025.11',
+        title: 'ふるさと納税返礼品出品',
+        href: '/news/2025-11-furusato.html',
+      },
+      {
+        id: '2025-05-golf',
+        date: '2025.5',
+        title: '地元信用金庫ゴルフ懇親会の参加賞として抜擢',
+        href: '/news/2025-05-golf.html',
+      },
+      {
+        id: '2024-11-mokkurushinshiro',
+        date: '2024.11',
+        title: '株名鉄ミライート運営 もっくる新城道の駅にて販売',
+        href: '/news/2024-11-mokkurushinshiro.html',
+      },
+    ];
     const SHOWCASE_CAKES = {
       verdant: { href: '/order/' },
       noir: { href: '/order/' },
@@ -1740,7 +1787,6 @@
       const [isVisible, setIsVisible] = useState({});
       const [doorState, setDoorState] = useState('closed'); 
       const [globalLetter, setGlobalLetter] = useState(null);
-      const [ticketState, setTicketState] = useState('visible');
       const [stockItems, setStockItems] = useState(null);
       const [saleInfo, setSaleInfo] = useState(null);
       
@@ -1858,18 +1904,6 @@
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       };
 
-      const openDoorFromTicket = () => {
-        setTicketState('gone');
-        requestAnimationFrame(() => {
-          const doorEl = document.getElementById('door-section');
-          if (!doorEl) return;
-          // チケット削除後のレイアウト確定を待ってから扉先頭へ固定（scrollIntoView だと MOVIE まで飛ぶことがある）
-          window.scrollTo({ top: doorEl.offsetTop, left: 0, behavior: 'auto' });
-          setDoorState('opening');
-          setTimeout(() => setDoorState('open'), 2000);
-        });
-      };
-
       // === [ADD] 浮遊「ご注文」ボタンの表示条件 ===
       const FAB_REVEAL_VH = 0.85;
       const scEl = typeof document !== 'undefined' ? document.getElementById('showcase') : null;
@@ -1890,62 +1924,37 @@
             ))}
           </div>
 
-          {/* ===== Ticket Screen ===== */}
-          {ticketState !== 'gone' && (
-            <section style={styles.ticketScreen}>
-              <div style={styles.ticketScreenInner}>
-                {/* 2026-07-30: welcome_card.jpg に焼き込みテキストありのため非表示（MAJORIN SWEETS 含む） */}
-                {/*
-                <div style={styles.ticketTopBlock}>
-                  <h1 style={styles.ticketTitle}>MAJORIN SWEETS</h1>
-                  <p style={styles.welcomeJp}>ようこそ　いらっしゃいませ</p>
-                  <p style={styles.welcomeJp}>素敵な貴方に</p>
-                  <p style={styles.welcomeJp}>ご来店頂き嬉しいわ!</p>
-                </div>
-                */}
+          {/* ===== Intro Logo Screen（常時表示 / 白背景透過ロゴ） ===== */}
+          <section className="intro-logo-screen" aria-label="MAJORINS">
+            <div className="intro-logo-inner">
+              <img
+                className="intro-logo-mark"
+                src="images/majorins-m-logo.png?v=20261203c"
+                alt="MAJORINS"
+                draggable={false}
+              />
+              <p className="intro-logo-name">[MAJORINS]</p>
+              <p className="intro-logo-sub">sweets site</p>
+            </div>
+          </section>
 
-                <div
-                  style={{
-                    ...styles.ticketArea,
-                    transform: ticketState === 'lifting' ? 'translateY(-60px)' : 'translateY(0)',
-                    opacity: ticketState === 'lifting' ? 0 : 1,
-                    transition: 'transform 1s ease-out, opacity 1s ease-out',
-                    pointerEvents: ticketState === 'visible' ? 'auto' : 'none',
-                  }}
-                  onClick={() => {
-                    if (ticketState !== 'visible') return;
-                    setTicketState('lifting');
-                    setTimeout(openDoorFromTicket, 1000);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label="チケットを使って扉を開く"
-                >
-                  {/* 2026-09-27: 期間限定招待状を差し替え。旧: welcome_card_v2.jpg?v=20260909 */}
-                  <img
-                    src="images/spring2026/welcome_card_v3.jpg?v=20260927"
-                    alt="MAJORINS Museum チケット"
-                    style={styles.ticketImage}
-                    draggable={false}
-                  />
-                </div>
-
-                <div style={styles.ticketBottomBlock}>
-                  {/* 2026-07-30: welcome_card.jpg に焼き込みテキストありのため非表示 */}
-                  {/*
-                  <p style={styles.closingJp}>日常の一瞬を輝かせるマジョリンスイーツ</p>
-                  <p style={styles.closingJp}>魔法の扉を開け MAJORINS の世界へ</p>
-                  */}
-                  <div style={styles.actionHint}>
-                    <span style={styles.hintEn} className="hint-pc-only">— Click to open the door —</span>
-                    <span style={styles.hintEn} className="hint-sp-only">— Tap to open the door —</span>
-                    <span style={styles.hintJp} className="hint-pc-only">クリックして扉を開ける</span>
-                    <span style={styles.hintJp} className="hint-sp-only">タップして扉を開ける</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
+          {/* ========== NEWS（2枚目＝箱詰めヒーローの直上） ========== */}
+          <section className="news-section" id="news" aria-label="NEWS">
+            <div className="news-section__inner">
+              <p className="news-section__eyebrow">Information</p>
+              <h2 className="news-section__title">NEWS</h2>
+              <ul className="news-list">
+                {NEWS_ITEMS.map((item) => (
+                  <li className="news-list__item" key={item.id}>
+                    <a className="news-list__link" href={item.href}>
+                      <span className="news-list__date">{item.date}</span>
+                      <p className="news-list__text">{item.title}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
           {/*
             ========== 扉演出の画像設定（差し替え時はここを参照）==========
@@ -1955,7 +1964,7 @@
             images/doorman.png    … 扉が開いた後に表示する執事（奥レイヤー）
             ヒーロー画像: images/spring2026/hero_giftbox.jpg（旧: hero_main.jpg 残置）
           */}
-          {/* ========== DOOR SECTION ========== */}
+          {/* ========== DOOR SECTION（2枚目: 箱詰めヒーロー） ========== */}
           <section 
             ref={doorSectionRef}
             id="door-section"
@@ -2507,161 +2516,11 @@
             */}
           </section>
 
-          {/* 2026-08-22: 「心に響くスイーツ」KVブロックは Showcase の前へ移動しました（下記 SHOWCASE の直前を参照）*/}
-
-          {/* Workshop Image Section */}
-          <section 
-            ref={el => sectionRefs.current['workshop'] = el}
-            style={{
-              ...styles.section,
-              ...styles.workshopSection,
-              opacity: isVisible['workshop'] ? 1 : 0,
-              transform: isVisible['workshop'] ? 'translateY(0)' : 'translateY(50px)',
-              transition: 'all 1s ease-out'
-            }}
-          >
-            <div style={styles.sectionContent}>
-              <div style={styles.workshopImageContainer}>
-                <img 
-                  src="images/image02.JPG" 
-                  alt="Majorin's Workshop" 
-                  style={styles.workshopImage}
-                />
-                <div style={styles.workshopTextOverlay}>
-                  <h2 style={styles.workshopTitle}>マジョリンの工房</h2>
-                  <p style={styles.workshopText}>
-                    ここで、魔法ではなく心を込めて<br />
-                    一つひとつ、お菓子を作っています
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Story — 交互3行（画像左|テキスト / テキスト|画像右 / 画像左|テキスト） */}
-          <section 
-            className="story-fit-viewport"
-            ref={el => sectionRefs.current['story'] = el}
-            style={{
-              ...styles.section,
-              ...styles.lightSection,
-              overflow: 'hidden',
-              opacity: isVisible['story'] ? 1 : 0,
-              transform: isVisible['story'] ? 'translateY(0)' : 'translateY(50px)',
-              transition: 'all 1s ease-out'
-            }}
-          >
-            <div className="story-page">
-              <div className="story-page-heading">
-                <h2 className="story-page-kicker">STORY</h2>
-                <h3 className="story-tale-title">［マジョリン物語］</h3>
-              </div>
-
-              <div className="story-zigzag">
-                {/* 1行目: 画像左 + テキスト右 */}
-                <div className="story-row">
-                  <div className="story-row-img">
-                    <picture>
-                      <source media="(min-width: 769px)" srcSet="images/toppage/majorin-study.png?v=20260821" />
-                      <img src="images/image11.png" alt="マジョリン — 静かな部屋で" />
-                    </picture>
-                  </div>
-                  <div className="story-row-text">
-                    <p>
-                      マジョリンはどこにでもいる女性ですが<br />
-                      実は夢を叶える魔法が使える魔女。<br />
-                      自分が思ったことはなんでも叶えられる。<br />
-                      仕事も恋も…全て目には見えない魔法の力。
-                    </p>
-                  </div>
-                </div>
-
-                {/* 2行目: テキスト左 + 画像右 */}
-                <div className="story-row reverse">
-                  <div className="story-row-img">
-                    <picture>
-                      <source media="(min-width: 769px)" srcSet="images/toppage/majorin-witch-hat.png?v=20260821" />
-                      <img src="images/image09.png" alt="マジョリン — 魔女の帽子" />
-                    </picture>
-                  </div>
-                  <div className="story-row-text">
-                    <p>
-                      気づいたの。この力をスイーツに込めて<br />
-                      届けることができることを。
-                    </p>
-                  </div>
-                </div>
-
-                {/* 3行目: 画像左 + テキスト右 */}
-                <div className="story-row">
-                  <div className="story-row-img">
-                    <picture>
-                      <source media="(min-width: 769px)" srcSet="images/toppage/majorin-garden.png?v=20260821" />
-                      <img src="images/image10.png" alt="マジョリン — バラの庭で" />
-                    </picture>
-                  </div>
-                  <div className="story-row-text">
-                    <p>
-                      私達と皆さまがスイーツで繋がりその力を受け取って<br />
-                      ほしい。貴方も夢を叶える魔法が使えることでしょう。<br />
-                      手にした全ての方が自由自在に夢を叶える人に<br />
-                      なることが私達の願いなの。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/*
-            THE MOMENT 見出し帯は 2026-08-16 に除去。
-            本文は直後の crafting 画像上に残置。復元手順・旧JSXは
-            docs/the_moment_heading_removal_20260816.md
-          */}
-
-          {/* Crafting Image — ③ THE MOMENT 本文を画像へ転記（2026-08-16） */}
-          <section 
-            ref={el => sectionRefs.current['crafting'] = el}
-            style={{
-              ...styles.section,
-              ...styles.craftingSection,
-              opacity: isVisible['crafting'] ? 1 : 0,
-              transform: isVisible['crafting'] ? 'translateY(0)' : 'translateY(50px)',
-              transition: 'all 1s ease-out'
-            }}
-          >
-            <div style={styles.sectionContent}>
-              <div style={styles.craftingImageContainer}>
-                <img 
-                  src="images/spring2026/crafting_majorin.jpg" 
-                  alt="魔法で作ったものは魔法で失う。でも心を込めたものは魂に残る" 
-                  style={styles.craftingImage}
-                />
-                <div className="crafting-quote crafting-quote--left">
-                  <p>この味、何か優しくて、懐かしくて…心がホッとする…</p>
-                  <p>昔、母が作ってくれたケーキと同じ温かい気持ちになる、</p>
-                  <p>心が美味しい、、元気がでる、、これだわ！！</p>
-                  <p className="crafting-quote-author">マジョリン、街のカフェにて</p>
-                </div>
-                <div className="crafting-quote crafting-quote--right">
-                  <p>その瞬間私はハッと思った</p>
-                  <p>お菓子には人を癒すことができると。</p>
-                  <p>想いも届けることができる…</p>
-                  <p>マジョリンの幸せな魔法がかかった</p>
-                  <p>お菓子を貴方に届けたい。</p>
-                </div>
-                <div style={styles.craftingTextOverlay}>
-                  <h3 style={styles.craftingTitle}>
-                    「貴方の魂に響く<br />
-                    心に残るものを届けたい」
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* 2026-12-03: マジョリンの工房〜スイーツを選ぶ直前まで削除（物語 / crafting 含む） */}
+          {/* 2026-12-03: WANKO（4枚目）削除 */}
 
           {/* スイーツを選ぶボタン */}
-          <section style={{...styles.section, minHeight: 'auto', padding: '60px 20px'}}>
+          <section style={{...styles.section, minHeight: 'auto', padding: '60px 20px', background: '#6e6a68'}}>
             <div style={styles.backToShopContainer}>
               <button 
                 style={styles.backToShopButton}
@@ -2675,41 +2534,8 @@
                   e.target.style.boxShadow = '0 8px 25px rgba(222, 134, 163, 0.45)';
                 }}
               >
-                🛍️ スイーツを選ぶ
+                スイーツを選ぶ
               </button>
-            </div>
-          </section>
-
-          {/* ========== TRANSITION BRIDGE ========== */}
-          <section className="transition-bridge" aria-label="another door">
-            <div className="transition-bridge__inner">
-              <div className="transition-bridge__door" aria-hidden="true">
-                <img src="images/wanko/small-door.svg" alt="" />
-              </div>
-              <p className="transition-bridge__whisper-fr">
-                Derrière l&apos;atelier,<br />une autre porte.
-              </p>
-              <p className="transition-bridge__whisper-ja">
-                工房の奥に、もう一つの扉がある。<br />
-                そこには、また別の物語が眠っている。
-              </p>
-            </div>
-          </section>
-
-          {/* ========== WANKO TEASER ========== */}
-          <section className="wanko-teaser" aria-label="MAJORINS WANKO">
-            <div className="wanko-teaser__inner">
-              <a href="/wanko/" className="wanko-teaser__poster-link">
-                <img
-                  src="images/wanko/wanko-poster.jpg?v=20260826"
-                  alt="MAJORINS WANKO — 2026年10月販売予定。大切な家族のために、やさしさをカタチに。"
-                  className="wanko-teaser__poster"
-                />
-              </a>
-              <a href="/wanko/" className="wanko-teaser__cta">
-                <span>Step into the other room</span>
-                <span className="arrow">→</span>
-              </a>
             </div>
           </section>
 
@@ -2786,6 +2612,7 @@
                 {/* === [ADD] フッターナビ（2026-09-01: 企業案内・お問合せを追加、ご利用ガイドを統合） === */}
                 <nav style={styles.footerNav}>
                   <a href="/company/" style={styles.footerNavLink}>企業案内</a>
+                  <a href="/news/" style={styles.footerNavLink}>NEWS</a>
                   <a href="/contact/" style={styles.footerNavLink}>お問合せ</a>
                   <a href="/guide/" style={styles.footerNavLink}>ご利用ガイド</a>
                   <a href="/privacy/" style={styles.footerNavLink}>個人情報の取扱い</a>
@@ -2843,7 +2670,7 @@
       container: {
         margin: 0,
         padding: 0,
-        backgroundColor: '#0a0a0a',
+        backgroundColor: '#6e6a68',
         color: '#e0e0e0',
         fontFamily: "'Cormorant Garamond', serif",
         overflowX: 'hidden',
@@ -3054,7 +2881,7 @@
       
       movieSection: {
         padding: '72px 20px 88px',
-        background: 'linear-gradient(180deg, #0a0a0a 0%, #121212 100%)',
+        background: 'linear-gradient(180deg, #6e6a68 0%, #575350 100%)',
         borderTop: '1px solid rgba(192, 64, 96, 0.2)',
       },
       movieSectionInner: {
@@ -3116,7 +2943,7 @@
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
-        background: 'radial-gradient(circle at center, #2a1a2a 0%, #0a0a0a 100%)',
+        background: 'radial-gradient(circle at center, #7a7572 0%, #4a4745 100%)',
       },
       doorBackground: {
         position: 'relative',
@@ -3333,7 +3160,8 @@
         background: 'linear-gradient(180deg, #FFF4F5 0%, #FDE8EA 100%)',
       },
       valueSection: {
-        background: 'linear-gradient(180deg, #FFF2F3 0%, #FDE8EA 100%)',
+        /* 2026-12-03: グレー×ライトピンク */
+        background: 'linear-gradient(180deg, #E8E4E1 0%, #F3E6EA 100%)',
       },
       sectionContent: {
         maxWidth: '1200px',
